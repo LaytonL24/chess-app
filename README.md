@@ -1,46 +1,80 @@
-# Getting Started with Create React App
+# Chess App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A browser-based chess game built with React and TypeScript. Drag pieces to move, play full games with standard rules, and get feedback when the game ends.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 8×8 board with drag-and-drop piece movement
+- Legal move validation (check, checkmate, stalemate, draws)
+- Move highlights for the selected piece
+- Pawn promotion (choose queen, rook, bishop, or knight)
+- Endgame modals (checkmate, stalemate, draw) with **Play again**
+- Move counter below the board
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Create React App](https://create-react-app.dev/)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- [Node.js](https://nodejs.org/) (v16 or newer recommended)
+- npm (comes with Node)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+Clone the repo and install dependencies:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/LaytonL24/chess-app.git
+cd chess-app
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Run the app locally:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page reloads when you save changes.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Build for production:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Output goes to the `build/` folder. You can serve it with any static host (e.g. [Netlify](https://www.netlify.com/), [Vercel](https://vercel.com/), or GitHub Pages).
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## How to play
 
-## Learn More
+1. **Black moves first** (opponent team).
+2. **Click and drag** a piece to move it. Illegal moves snap back.
+3. **Highlighted squares** show where the selected piece can go.
+4. When a pawn reaches the last rank, pick a promotion piece from the modal.
+5. When the game ends, use **Play again** to reset the board.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+├── component/
+│   ├── Chessboard/   # Board UI and drag-and-drop
+│   ├── Referee/      # Game state, modals, play again
+│   └── Tile/         # Individual squares and piece display
+├── models/           # Board, pieces, positions, moves
+├── referee/rules/    # Per-piece move rules
+├── Constants.ts      # Starting position and board constants
+└── Types.ts          # Piece and team enums
+```
+
+Piece images live in `public/assets/images/`.
+
+## Acknowledgments
+
+This project follows the chess tutorial and architecture from [FrontendCodingYT](https://github.com/FrontendCodingYT/coding-projects/tree/master/reactjs-projects/chess-app). Piece assets and core game logic are based on that reference implementation.
+
+## License
+
+This project is for learning and portfolio use. Check asset and tutorial repo licenses if you reuse or redistribute the code.
